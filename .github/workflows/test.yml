@@ -6,14 +6,14 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           repository: worktools/hoya
           ref: 75dd1f7c31a7ef3ced0a068bbde42f1f290d942e
@@ -22,7 +22,7 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
       - uses: dtolnay/rust-toolchain@1.86.0
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@v2.9.3
         with:
           workspaces: .engine-test
       - run: cargo build --locked
